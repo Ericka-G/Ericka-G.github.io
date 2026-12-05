@@ -67,21 +67,21 @@
 
 .carpetas-acceso {
   display: flex;
-  flex-direction: row;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
-  gap: 0;
   width: 100%;
-  max-width: 1600px;
+  max-width: 1100px;
   margin: 15px auto 35px;
+  gap: 0;
 }
 
 .carpeta {
   position: relative;
   display: block;
-  flex: 1;
-  width: 33.333%;
-  max-width: 700px;
+  width: 90%;
+  max-width: 990px;
+  margin: 0;
+  flex: none;
   transition: transform 0.3s ease, filter 0.3s ease;
   cursor: pointer;
 }
@@ -94,68 +94,23 @@
 
 .carpeta:hover {
   transform: translateY(-12px);
-  filter: brightness(1.12);
   z-index: 10;
+  filter: brightness(1.12);
 }
+
+/* ADAPTACIÓN PARA CELULARES */
 
 @media (max-width: 600px) {
   .carpetas-acceso {
     width: 100%;
-    margin-top: 10px;
-    margin-bottom: 20px;
+    height: auto;
+    margin: 10px auto 20px;
   }
 
   .carpeta {
-    width: 33.333%;
-    flex: 1;
+    width: 95%;
   }
 }
-
-
-
-/* Efecto al pasar el cursor */
-
-.carpeta:hover {
-  transform: translateY(-12px);
-  z-index: 10;
-  filter: brightness(1.12);
-}
-
-/* Adaptación para celulares */
-
-@media (max-width: 600px) {
-
-  .carpetas-acceso {
-    height: 170px;
-    margin-top: 10px;
-    margin-bottom: 20px;
-  }
-
-  .carpeta {
-    width: 42%;
-  }
-
-  .carpeta-acerca {
-    left: 3%;
-    top: 35px;
-  }
-
-  .carpeta-contenido {
-    left: 29%;
-    top: 18px;
-  }
-
-  .carpeta-contacto {
-    left: 55%;
-    top: 0;
-  }
-
-  .carpeta-contacto {
-  left: 55%;
-  top: 0;
-}
-
-} /* Cierra la adaptación para celulares */
 
 
 /* =====================================
