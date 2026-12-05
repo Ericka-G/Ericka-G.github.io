@@ -59,188 +59,171 @@
 }
 
 
-/* =====================================
-   CARPETAS DE NAVEGACIÓN
-===================================== */
+    /* =====================================
+       MENÚ PRINCIPAL SUPERIOR IZQUIERDO
+    ===================================== */
 
-.carpetas-acceso {
-  display: grid;
-  place-items: center;
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-  max-width: 1100px;
-  margin: 15px auto 35px;
-}
+    .menu-principal {
+      position: fixed;
+      top: 30px;
+      left: 35px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      z-index: 20;
+    }
 
-.carpeta {
-  grid-area: 1 / 1;
-  position: relative;
-  display: block;
-  width: 90%;
-  max-width: 990px;
-  margin: 0;
-  cursor: pointer;
-  transition: filter 0.3s ease;
-}
+    .menu-principal a,
+    .boton-menu {
+      color: #c9a0ff;
+      text-decoration: none;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11px;
+      letter-spacing: 1px;
+      font-weight: 400;
 
-.carpeta img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
+      transition:
+        color 0.3s ease,
+        transform 0.3s ease,
+        text-shadow 0.3s ease;
+    }
 
-/* =====================================
-   CARPETAS DE NAVEGACIÓN
-===================================== */
+    .menu-principal a:hover,
+    .boton-menu:hover {
+      color: #ffffff;
+      transform: translateY(-3px);
+      text-shadow: 0 0 10px rgba(201, 160, 255, 0.9);
+    }
 
-.carpetas-acceso {
-  display: grid;
-  place-items: center;
-  position: relative;
-  width: 100%;
-  max-width: 1100px;
-  margin: 15px auto 35px;
-}
+    .menu-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
 
-.carpeta {
-  grid-area: 1 / 1;
-  position: relative;
-  display: block;
-  width: 90%;
-  max-width: 990px;
-  margin: 0;
-  cursor: pointer;
-  transition: transform 0.35s ease;
-}
+    /* BOTÓN ÍNDICE */
 
-.carpeta img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
+    .menu-indice {
+      position: relative;
+    }
 
-/* Acerca de mí siempre permanece delante */
+    .boton-menu {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
 
-.carpeta-acerca {
-  z-index: 3;
-}
+    .flecha-menu {
+      font-size: 9px;
+      transition: transform 0.3s ease;
+    }
 
-.carpeta-contenido {
-  z-index: 2;
-}
+    .menu-indice:hover .flecha-menu,
+    .menu-indice:focus-within .flecha-menu,
+    .menu-indice.abierto .flecha-menu {
+      transform: rotate(180deg);
+    }
 
-.carpeta-contacto {
-  z-index: 1;
-}
+    /* MENÚ DESPLEGABLE */
 
-/* Sobresalto al pasar el cursor */
+    .submenu {
+      position: absolute;
+      top: 28px;
+      left: -12px;
+      min-width: 205px;
+      padding: 12px 0;
 
-.carpeta:hover,
-.carpeta:focus-visible {
-  transform: translateY(-10px);
-}
+      background: rgba(12, 8, 18, 0.95);
+      border: 1px solid rgba(201, 160, 255, 0.3);
+      border-radius: 8px;
 
-@media (max-width: 600px) {
-  .carpetas-acceso {
-    width: 100%;
-    margin: 10px auto 20px;
-  }
+      display: flex;
+      flex-direction: column;
+      gap: 0;
 
-  .carpeta {
-    width: 95%;
-  }
-}
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
 
-/* =====================================
-   ORDEN INICIAL DE PROFUNDIDAD
-===================================== */
+      transition:
+        opacity 0.3s ease,
+        transform 0.3s ease,
+        visibility 0.3s ease;
 
-/* Primera carpeta: al frente */
+      backdrop-filter: blur(10px);
+    }
 
-.carpeta-acerca {
-  z-index: 3;
-  transform: scale(0.88);
-}
+    .menu-indice:hover .submenu,
+    .menu-indice:focus-within .submenu,
+    .menu-indice.abierto .submenu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
 
-/* Segunda carpeta: detrás de Acerca */
+    .submenu a {
+      display: block;
+      padding: 11px 15px;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      white-space: nowrap;
+    }
 
-.carpeta-contenido {
-  z-index: 2;
-  transform: scale(0.94);
-}
-
-/* Tercera carpeta: al fondo */
-
-.carpeta-contacto {
-  z-index: 1;
-  transform: scale(1);
-}
-
-/* =====================================
-   CARPETA SELECCIONADA
-===================================== */
-
-.carpeta:hover,
-.carpeta:focus-visible {
-  z-index: 10;
-  transform: scale(1);
-  filter: brightness(1.12);
-}
-
-/* ADAPTACIÓN PARA CELULARES */
-
-@media (max-width: 600px) {
-
-  .carpetas-acceso {
-    width: 100%;
-    margin: 10px auto 20px;
-  }
-
-  .carpeta {
-    width: 95%;
-  }
-
-}
+    .submenu a:hover {
+      background: rgba(201, 160, 255, 0.13);
+      transform: none;
+      text-shadow: 0 0 9px rgba(201, 160, 255, 0.9);
+    }
 
 
-/* =====================================
-   TRANSICIÓN: ACERCA DE MÍ
-===================================== */
+    /* =====================================
+       REDES SOCIALES
+    ===================================== */
 
-.presentacion-acerca {
-  width: 100%;
-  max-width: 1100px;
-  margin: 0 auto;
+    .redes {
+      position: fixed;
+      top: 30px;
+      right: 35px;
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      z-index: 5;
+    }
 
-  max-height: 0;
-  opacity: 0;
-  overflow: hidden;
+    .redes a {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      color: #c9a0ff;
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 1px;
 
-  transform: translateY(80px);
+      transition:
+        color 0.3s ease,
+        transform 0.3s ease,
+        text-shadow 0.3s ease;
+    }
 
-  transition:
-    max-height 1s ease,
-    opacity 0.9s ease,
-    transform 1s cubic-bezier(0.22, 1, 0.36, 1);
-}
+    .redes svg {
+      width: 15px;
+      height: 15px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
 
-.presentacion-acerca img {
-  display: block;
-  width: 90%;
-  max-width: 100%;
-  height: auto;
-  margin: 0 auto;
-}
-
-/* Cuando se activa */
-
-.presentacion-acerca.activa {
-  max-height: 2000px;
-  opacity: 1;
-  transform: translateY(0);
-  margin-bottom: 40px;
-}
+    .redes a:hover {
+      color: #ffffff;
+      transform: translateY(-3px);
+      text-shadow: 0 0 10px rgba(201, 160, 255, 0.9);
+    }
 
 
     /* =====================================
@@ -1201,6 +1184,90 @@
 
 <body>
 
+  <!-- MENÚ SUPERIOR -->
+
+<nav class="menu-principal" aria-label="Menú principal">
+
+  <a href="#home" class="menu-home">
+    ✦HOME✦
+  </a>
+
+  <div class="menu-indice" id="menuIndice">
+
+    <a
+      href="#indice"
+      class="boton-menu"
+      id="botonIndice"
+      aria-expanded="false"
+      aria-controls="submenuIndice">
+
+      ✦ÍNDICE✦
+
+    </a>
+
+    <div class="submenu" id="submenuIndice">
+
+      <a href="#diseno3d">DISEÑO 3D</a>
+
+      <a href="#motion">MOTION GRAPHICS</a>
+
+    </div>
+
+  </div>
+
+</nav>
+
+  <!-- REDES SOCIALES -->
+
+<div class="redes">
+
+  <a href="https://www.instagram.com/dood_le.fbx"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Instagram">
+
+    <svg viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="18" rx="5"/>
+      <circle cx="12" cy="12" r="4"/>
+      <circle cx="18" cy="6" r="0.8"
+              fill="currentColor" stroke="none"/>
+    </svg>
+
+    ✦INSTAGRAM✦
+  </a>
+
+  <a href="https://www.tiktok.com/@dood_le.fbx"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="TikTok">
+
+    <svg viewBox="0 0 24 24">
+      <path d="M14 3v11.2a4.2 4.2 0 1 1-4-4.2"/>
+      <path d="M14 3c.4 2.8 2.1 4.5 5 4.8"/>
+    </svg>
+
+    ✦TIKTOK✦
+  </a>
+
+  <a href="https://www.linkedin.com/in/ericka-guillen"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="LinkedIn">
+
+    <svg viewBox="0 0 24 24">
+      <path d="M5 9v10"/>
+      <path d="M5 5v.1"/>
+      <path d="M10 19v-6a3 3 0 0 1 6 0v6"/>
+      <path d="M10 13v-4"/>
+      <path d="M16 19v-6"/>
+    </svg>
+
+    ✦LINKEDIN✦
+  </a>
+
+</div>
+
+
   <!-- =====================================
        PORTADA
   ===================================== -->
@@ -1221,41 +1288,8 @@
 
   </video>
 
-  <a href="#carpetas" class="indicador">
-    ✦ SCROLL DOWN TO SEE MORE ✦
-    <span>↓</span>
-  </a>
-
 </section>
 
-
-  
-<!-- =====================================
-     ACCESOS A PÁGINAS
-===================================== -->
-
-<section class="carpetas-acceso" id="carpetas" aria-label="Secciones del portafolio">
-
-  <a href="#sobre-mi" id="botonAcerca" class="carpeta carpeta-acerca" aria-expanded="false">
-  <img src="Acerca_yo.png" alt="Acerca de mí">
-</a>
-
-  <a href="contenido.html" class="carpeta carpeta-contenido">
-    <img src="contenido.png" alt="Contenido">
-  </a>
-
-  <a href="contacto.html" class="carpeta carpeta-contacto">
-    <img src="contacto.png" alt="Contacto">
-  </a>
-
-</section>
-
-  <!-- PRESENTACIÓN: ACERCA DE MÍ -->
-
-<section class="presentacion-acerca" id="sobre-mi">
-  <img src="soy_eri.png" alt="Acerca de mí">
-</section>
-  
 
   <!-- =====================================
        ÍNDICE DEL PORTAFOLIO
@@ -2199,45 +2233,3 @@ document.addEventListener("DOMContentLoaded", function() {
 });
  
 </script>
-
-
-<script>
-
-document.addEventListener("DOMContentLoaded", function() {
-
-  const botonAcerca = document.getElementById("botonAcerca");
-  const presentacion = document.getElementById("sobre-mi");
-
-  botonAcerca.addEventListener("click", function(event) {
-
-    event.preventDefault();
-
-    const estaAbierta = presentacion.classList.contains("activa");
-
-    if (!estaAbierta) {
-      presentacion.classList.add("activa");
-
-      setTimeout(function() {
-        presentacion.scrollIntoView({
-          behavior: "smooth",
-          block: "start"
-        });
-      }, 100);
-
-    } else {
-      presentacion.classList.remove("activa");
-    }
-
-        botonAcerca.setAttribute(
-      "aria-expanded",
-      !estaAbierta
-    );
-
-  });
-
-});
-
-</script>
-
-</body>
-</html>
