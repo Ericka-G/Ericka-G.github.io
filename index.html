@@ -274,6 +274,78 @@
     }
 
 
+/* =====================================
+   SECCIÓN SOBRE MÍ
+===================================== */
+
+.sobre-mi {
+  min-height: 100vh;
+  width: 100%;
+  padding: 80px 24px;
+  background-color: #080808;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  position: relative;
+}
+
+.imagen-sobre-mi {
+  display: block;
+  width: 90%;
+  max-width: 1100px;
+  height: auto;
+  object-fit: contain;
+}
+
+.boton-contenido {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  margin-top: 45px;
+  padding: 13px 28px;
+
+  color: #ffffff;
+  background: rgba(15, 10, 22, 0.45);
+  border: 1px solid rgba(201, 160, 255, 0.65);
+  border-radius: 30px;
+
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-decoration: none;
+
+  transition: all 0.3s ease;
+}
+
+.boton-contenido:hover {
+  color: #ffffff;
+  background: rgba(95, 45, 130, 0.45);
+  box-shadow:
+    0 0 10px rgba(201, 160, 255, 0.45),
+    0 0 25px rgba(201, 160, 255, 0.2);
+
+  transform: translateY(-4px);
+}
+
+/* ADAPTACIÓN MÓVIL */
+
+@media (max-width: 600px) {
+
+  .sobre-mi {
+    padding: 60px 15px;
+  }
+
+  .imagen-sobre-mi {
+    width: 100%;
+  }
+
+}
+
+
+    
     /* =====================================
        SECCIÓN DEL ÍNDICE
     ===================================== */
@@ -1192,29 +1264,6 @@
     ✦HOME✦
   </a>
 
-  <div class="menu-indice" id="menuIndice">
-
-    <a
-      href="#indice"
-      class="boton-menu"
-      id="botonIndice"
-      aria-expanded="false"
-      aria-controls="submenuIndice">
-
-      ✦ÍNDICE✦
-
-    </a>
-
-    <div class="submenu" id="submenuIndice">
-
-      <a href="#diseno3d">DISEÑO 3D</a>
-
-      <a href="#motion">MOTION GRAPHICS</a>
-
-    </div>
-
-  </div>
-
 </nav>
 
   <!-- REDES SOCIALES -->
@@ -1291,6 +1340,25 @@
 </section>
 
 
+<!-- =====================================
+     SECCIÓN SOBRE MÍ
+===================================== -->
+
+<section class="sobre-mi" id="sobre-mi">
+
+  <img
+    src="soy_eri.png"
+    alt="Sobre mí - Ericka Guillén"
+    class="imagen-sobre-mi"
+    loading="lazy">
+
+  <a href="#indice" class="boton-contenido">
+    ✦ IR A CONTENIDO ✦
+  </a>
+
+</section>
+
+  
   <!-- =====================================
        ÍNDICE DEL PORTAFOLIO
   ===================================== -->
@@ -1833,19 +1901,10 @@ const indice = document.querySelector(".indice");
 const diseno3d = document.querySelector(".diseno3d");
 const motion = document.querySelector(".motion");
 
-const menuIndice = document.getElementById("menuIndice");
-const botonIndice = document.getElementById("botonIndice");
 
 const vistaMosaicos = document.getElementById("vistaMosaicos");
 const galerias = document.querySelectorAll(".galeria-proyecto");
 
-
-/* CERRAR MENÚ */
-
-function cerrarMenu() {
-  menuIndice.classList.remove("abierto");
-  botonIndice.setAttribute("aria-expanded", "false");
-}
 
 
 /* CERRAR GALERÍAS Y MOSTRAR MOSAICOS */
@@ -2013,13 +2072,7 @@ document.querySelectorAll(".volver-proyectos").forEach(function(boton) {
 });
 
 
-/* CERRAR MENÚ AL HACER CLIC FUERA */
 
-document.addEventListener("click", function(event) {
-  if (!menuIndice.contains(event.target)) {
-    cerrarMenu();
-  }
-});
 
 
 
