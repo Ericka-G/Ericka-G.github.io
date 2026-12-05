@@ -60,6 +60,140 @@
 
 
 
+/* =====================================
+   CARPETAS DE NAVEGACIÓN
+===================================== */
+
+.carpetas-acceso {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  height: 250px;
+  margin: 0 auto;
+  margin-top: 15px;
+  margin-bottom: 35px;
+}
+
+/* Estilo general de cada carpeta */
+
+.carpeta {
+  position: absolute;
+  display: block;
+  width: 34%;
+  max-width: 360px;
+  transition:
+    transform 0.3s ease,
+    filter 0.3s ease;
+  cursor: pointer;
+}
+
+.carpeta img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Orden y posición de las carpetas */
+
+.carpeta-acerca {
+  left: 12%;
+  top: 45px;
+  z-index: 3;
+}
+
+.carpeta-contenido {
+  left: 34%;
+  top: 22px;
+  z-index: 2;
+}
+
+.carpeta-contacto {
+  left: 56%;
+  top: 0;
+  z-index: 1;
+}
+
+/* Efecto al pasar el cursor */
+
+.carpeta:hover {
+  transform: translateY(-12px);
+  z-index: 10;
+  filter: brightness(1.12);
+}
+
+/* Adaptación para celulares */
+
+@media (max-width: 600px) {
+
+  .carpetas-acceso {
+    height: 170px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+  }
+
+  .carpeta {
+    width: 42%;
+  }
+
+  .carpeta-acerca {
+    left: 3%;
+    top: 35px;
+  }
+
+  .carpeta-contenido {
+    left: 29%;
+    top: 18px;
+  }
+
+  .carpeta-contacto {
+    left: 55%;
+    top: 0;
+  }
+
+  .carpeta-contacto {
+  left: 55%;
+  top: 0;
+}
+
+} /* Cierra la adaptación para celulares */
+
+  /* =====================================
+   TRANSICIÓN: ACERCA DE MÍ
+===================================== */
+
+.presentacion-acerca {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(60px);
+
+  transition:
+    max-height 0.9s ease,
+    opacity 0.7s ease,
+    transform 0.8s ease;
+}
+
+.presentacion-acerca img {
+  display: block;
+  width: 90%;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* Cuando se activa */
+
+.presentacion-acerca.activa 
+  max-height: 2000px;
+  opacity: 1;
+  transform: translateY(0);
+  margin-bottom: 40px;
+}
+  
+
     /* =====================================
        BOTÓN PARA IR AL ÍNDICE
     ===================================== */
@@ -1125,6 +1259,34 @@
 </section>
 
 
+  
+<!-- =====================================
+     ACCESOS A PÁGINAS
+===================================== -->
+
+<section class="carpetas-acceso" aria-label="Secciones del portafolio">
+
+  <a href="#sobre-mi" id="botonAcerca" class="carpeta carpeta-acerca" aria-expanded="false">
+  <img src="Acerca_yo.png" alt="Acerca de mí">
+</a>
+
+  <a href="contenido.html" class="carpeta carpeta-contenido">
+    <img src="Contenido.png" alt="Contenido">
+  </a>
+
+  <a href="contacto.html" class="carpeta carpeta-contacto">
+    <img src="Contacto.png" alt="Contacto">
+  </a>
+
+</section>
+
+  <!-- PRESENTACIÓN: ACERCA DE MÍ -->
+
+<section class="presentacion-acerca" id="sobre-mi">
+  <img src="Soy_eri.png" alt="Acerca de mí">
+</section>
+  
+
   <!-- =====================================
        ÍNDICE DEL PORTAFOLIO
   ===================================== -->
@@ -2067,3 +2229,27 @@ document.addEventListener("DOMContentLoaded", function() {
 });
  
 </script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+  const botonAcerca = document.getElementById("botonAcerca");
+  const presentacion = document.getElementById("sobre-mi");
+
+  botonAcerca.addEventListener("click", function(event) {
+
+    event.preventDefault();
+
+    presentacion.classList.toggle("activa");
+
+    const estaAbierta = presentacion.classList.contains("activa");
+
+    botonAcerca.setAttribute("aria-expanded", estaAbierta);
+
+  });
+
+});
+</script>
+
+</body>
