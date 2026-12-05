@@ -66,23 +66,23 @@
 ===================================== */
 
 .carpetas-acceso {
-  position: relative;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
   width: 100%;
   max-width: 1600px;
-  height: 500px;
   margin: 15px auto 35px;
 }
 
-/* Tamaño general de las carpetas */
-
 .carpeta {
-  position: absolute;
+  position: relative;
   display: block;
-  width: 45%;
+  flex: 1;
+  width: 33.333%;
   max-width: 700px;
-  transition:
-    transform 0.3s ease,
-    filter 0.3s ease;
+  transition: transform 0.3s ease, filter 0.3s ease;
   cursor: pointer;
 }
 
@@ -92,64 +92,25 @@
   height: auto;
 }
 
-/* Posición de las carpetas */
-
-.carpeta-acerca {
-  left: -2%;
-  top: 30px;
-  z-index: 3;
-}
-
-.carpeta-contenido {
-  left: 28%;
-  top: 30px;
-  z-index: 2;
-}
-
-.carpeta-contacto {
-  left: 58%;
-  top: 30px;
-  z-index: 1;
-}
-
-/* Efecto al pasar el cursor */
-
 .carpeta:hover {
   transform: translateY(-12px);
-  z-index: 10;
   filter: brightness(1.12);
+  z-index: 10;
 }
 
-/* Adaptación para celulares */
-
 @media (max-width: 600px) {
-
   .carpetas-acceso {
-    height: 250px;
+    width: 100%;
     margin-top: 10px;
     margin-bottom: 20px;
   }
 
   .carpeta {
-    width: 55%;
+    width: 33.333%;
+    flex: 1;
   }
-
-  .carpeta-acerca {
-    left: -2%;
-    top: 25px;
-  }
-
-  .carpeta-contenido {
-    left: 23%;
-    top: 15px;
-  }
-
-  .carpeta-contacto {
-    left: 48%;
-    top: 5px;
-  }
-
 }
+
 
 
 /* Efecto al pasar el cursor */
