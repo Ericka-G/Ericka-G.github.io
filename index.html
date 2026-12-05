@@ -59,9 +59,6 @@
 }
 
 
-
-
-
 /* =====================================
    CARPETAS DE NAVEGACIÓN
 ===================================== */
@@ -71,38 +68,57 @@
   place-items: center;
   position: relative;
   isolation: isolate;
-
   width: 100%;
   max-width: 1100px;
-
   margin: 15px auto 35px;
 }
 
-/* Todas las carpetas ocupan exactamente
-   la misma posición */
-
 .carpeta {
   grid-area: 1 / 1;
-
   position: relative;
   display: block;
-
   width: 90%;
   max-width: 990px;
-
   margin: 0;
-
   cursor: pointer;
-
-  transition:
-    transform 0.45s ease,
-    filter 0.45s ease;
+  transition: filter 0.3s ease;
 }
 
 .carpeta img {
   display: block;
   width: 100%;
   height: auto;
+}
+
+/* Orden inicial */
+.carpeta-acerca {
+  z-index: 3;
+}
+
+.carpeta-contenido {
+  z-index: 2;
+}
+
+.carpeta-contacto {
+  z-index: 1;
+}
+
+/* Al pasar el cursor, la carpeta sube al frente */
+.carpeta:hover,
+.carpeta:focus-visible {
+  z-index: 10;
+  filter: brightness(1.12);
+}
+
+@media (max-width: 600px) {
+  .carpetas-acceso {
+    width: 100%;
+    margin: 10px auto 20px;
+  }
+
+  .carpeta {
+    width: 95%;
+  }
 }
 
 /* =====================================
