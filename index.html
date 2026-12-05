@@ -61,29 +61,42 @@
 
 
 
+
 /* =====================================
    CARPETAS DE NAVEGACIÓN
 ===================================== */
 
 .carpetas-acceso {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+
   width: 100%;
   max-width: 1100px;
+
   margin: 15px auto 35px;
-  gap: 0;
 }
 
+/* Todas las carpetas ocupan exactamente
+   la misma posición */
+
 .carpeta {
+  grid-area: 1 / 1;
+
   position: relative;
   display: block;
+
   width: 90%;
   max-width: 990px;
+
   margin: 0;
-  flex: none;
-  transition: transform 0.3s ease, filter 0.3s ease;
+
   cursor: pointer;
+
+  transition:
+    transform 0.45s ease,
+    filter 0.45s ease;
 }
 
 .carpeta img {
@@ -92,24 +105,55 @@
   height: auto;
 }
 
-.carpeta:hover {
-  transform: translateY(-12px);
+/* =====================================
+   ORDEN INICIAL DE PROFUNDIDAD
+===================================== */
+
+/* Primera carpeta: al frente */
+
+.carpeta-acerca {
+  z-index: 3;
+  transform: scale(0.88);
+}
+
+/* Segunda carpeta: detrás de Acerca */
+
+.carpeta-contenido {
+  z-index: 2;
+  transform: scale(0.94);
+}
+
+/* Tercera carpeta: al fondo */
+
+.carpeta-contacto {
+  z-index: 1;
+  transform: scale(1);
+}
+
+/* =====================================
+   CARPETA SELECCIONADA
+===================================== */
+
+.carpeta:hover,
+.carpeta:focus-visible {
   z-index: 10;
+  transform: scale(1);
   filter: brightness(1.12);
 }
 
 /* ADAPTACIÓN PARA CELULARES */
 
 @media (max-width: 600px) {
+
   .carpetas-acceso {
     width: 100%;
-    height: auto;
     margin: 10px auto 20px;
   }
 
   .carpeta {
     width: 95%;
   }
+
 }
 
 
@@ -2137,7 +2181,7 @@ document.addEventListener("DOMContentLoaded", function() {
       presentacion.classList.remove("activa");
     }
 
-    botonAcerca.setAttribute(
+        botonAcerca.setAttribute(
       "aria-expanded",
       !estaAbierta
     );
@@ -2146,5 +2190,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
 });
 
+</script>
 
 </body>
+</html>
