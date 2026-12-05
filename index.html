@@ -169,7 +169,8 @@
 
 } /* Cierra la adaptación para celulares */
 
-  /* =====================================
+
+/* =====================================
    TRANSICIÓN: ACERCA DE MÍ
 ===================================== */
 
@@ -177,15 +178,17 @@
   width: 100%;
   max-width: 1100px;
   margin: 0 auto;
+
   max-height: 0;
   opacity: 0;
   overflow: hidden;
-  transform: translateY(60px);
+
+  transform: translateY(80px);
 
   transition:
-    max-height 0.9s ease,
-    opacity 0.7s ease,
-    transform 0.8s ease;
+    max-height 1s ease,
+    opacity 0.9s ease,
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .presentacion-acerca img {
@@ -204,7 +207,7 @@
   transform: translateY(0);
   margin-bottom: 40px;
 }
-  
+
 
     /* =====================================
        BOTÓN PARA IR AL ÍNDICE
@@ -2165,6 +2168,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
 <script>
+
 document.addEventListener("DOMContentLoaded", function() {
 
   const botonAcerca = document.getElementById("botonAcerca");
@@ -2174,15 +2178,30 @@ document.addEventListener("DOMContentLoaded", function() {
 
     event.preventDefault();
 
-    presentacion.classList.toggle("activa");
-
     const estaAbierta = presentacion.classList.contains("activa");
 
-    botonAcerca.setAttribute("aria-expanded", estaAbierta);
+    if (!estaAbierta) {
+      presentacion.classList.add("activa");
+
+      setTimeout(function() {
+        presentacion.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      }, 100);
+
+    } else {
+      presentacion.classList.remove("activa");
+    }
+
+    botonAcerca.setAttribute(
+      "aria-expanded",
+      !estaAbierta
+    );
 
   });
 
 });
-</script>
+
 
 </body>
