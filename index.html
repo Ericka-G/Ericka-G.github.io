@@ -1991,6 +1991,7 @@ transform: none;
 
 const portada = document.querySelector(".portada");
 const indice = document.querySelector(".indice");
+const sobreMi = document.querySelector(".sobre-mi");
 const diseno3d = document.querySelector(".diseno3d");
 const motion = document.querySelector(".motion");
 
@@ -2015,6 +2016,7 @@ function volverAMosaicos() {
 
 function mostrarPortada() {
   portada.style.display = "flex";
+  sobreMi.style.display = "flex";
 
   indice.classList.remove("visible");
   diseno3d.classList.remove("visible");
@@ -2031,6 +2033,7 @@ function mostrarPortada() {
 
 function mostrarIndice() {
   portada.style.display = "none";
+  sobreMi.style.display = "none";
 
   indice.classList.add("visible");
   diseno3d.classList.remove("visible");
@@ -2075,9 +2078,9 @@ function mostrarMotion() {
 }
 
 
-/* ABRIR ÍNDICE */
+/* ABRIR ÍNDICE DESDE CONTENIDO */
 
-botonIndice.addEventListener("click", function(event) {
+document.querySelector(".boton-contenido").addEventListener("click", function(event) {
   event.preventDefault();
   mostrarIndice();
 });
