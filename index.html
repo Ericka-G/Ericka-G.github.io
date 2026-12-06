@@ -58,22 +58,33 @@
   pointer-events: none;
 }
 
+/* =====================================
+   INDICADOR PARA DESLIZAR
+===================================== */
+
 .indicador-scroll {
   position: absolute;
-  bottom: 12px;
+  bottom: 5px;
   left: 50%;
   transform: translateX(-50%);
 
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+
+  padding: 12px 28px;
+  border-radius: 30px;
 
   font-family: 'gloridot', sans-serif;
   color: #d8b8ff;
   text-decoration: none;
   font-size: 13px;
   letter-spacing: 3px;
+
+  background: rgba(8, 8, 8, 0.45);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
 
   text-shadow:
     0 0 5px rgba(201, 160, 255, 0.8),
@@ -87,7 +98,7 @@
 .indicador-scroll::after {
   content: "✦";
   position: absolute;
-  top: 0;
+  top: 12px;
   color: #d8b8ff;
   font-size: 13px;
   text-shadow: 0 0 10px #c9a0ff;
@@ -95,15 +106,16 @@
 }
 
 .indicador-scroll::before {
-  left: -25px;
+  left: 8px;
 }
 
 .indicador-scroll::after {
-  right: -25px;
+  right: 8px;
 }
 
 .indicador-scroll:hover {
   color: white;
+  background: rgba(35, 20, 50, 0.65);
   text-shadow: 0 0 15px #c9a0ff;
 }
 
@@ -117,51 +129,10 @@
   from { opacity: 0.4; transform: scale(0.8); }
   to { opacity: 1; transform: scale(1.2); }
 }
-    
-/* =====================================
-   INDICADOR PARA DESLIZAR
-===================================== */
-
-.indicador-scroll {
-  position: absolute;
-  bottom: 35px;
-  left: 50%;
-  transform: translateX(-50%);
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-
-  color: #c9a0ff;
-  text-decoration: none;
-  font-size: 10px;
-  letter-spacing: 3px;
-
-  opacity: 0.85;
-  transition: opacity 0.3s ease;
-
-  z-index: 5;
-}
-
-.indicador-scroll:hover {
-  opacity: 1;
-}
-
-.flecha-scroll {
-  font-size: 19px;
-  animation: deslizar-flecha 1.8s ease-in-out infinite;
-  text-shadow: 0 0 10px rgba(201, 160, 255, 0.8);
-}
 
 @keyframes deslizar-flecha {
-  0%, 100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(8px);
-  }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
 }
 
 
@@ -440,7 +411,7 @@
 
 @media (max-width: 600px) {
 .indicador-scroll {
-  bottom: 18px;
+  bottom: 5px;
   font-size: 8px;
   letter-spacing: 2px;
 }
@@ -1452,10 +1423,10 @@
   
 </video>
 
-<a href="#sobre-mi" class="indicador-scroll">
-  <span>DESLIZA PARA CONOCERME</span>
-  <span class="flecha-scroll">↓</span>
-</a>
+  <a href="#sobre-mi" class="indicador-scroll">
+    <span>DESLIZA PARA CONOCERME</span>
+    <span class="flecha-scroll">↓</span>
+  </a>
 
 </section>
 
